@@ -10,7 +10,10 @@ from sklearn.metrics import accuracy_score, confusion_matrix
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-mlflow.set_tracking_uri("http://127.0.0.1:5000")
+import dagshub
+dagshub.init(repo_owner='balaram.sahu8', repo_name='mlflow_dagshub_demo', mlflow=True)
+
+mlflow.set_tracking_uri("https://dagshub.com/balaram.sahu8/mlflow_dagshub_demo.mlflow")
 
 # Load the Iris dataset
 iris = load_iris()
@@ -23,7 +26,7 @@ X, y, test_size=0.2, random_state=42
 )
 
 # Train a Decision Tree classifier
-max_depth = 10
+max_depth = 20
 n_estimators = 10
 
 mlflow.set_experiment("iris_dt_random_forest")
